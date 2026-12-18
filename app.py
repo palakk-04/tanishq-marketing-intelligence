@@ -24,10 +24,10 @@ st.caption("Search-interest forecasting and AI-powered marketing decision suppor
 @st.cache_data
 def load_data(blob):
     d = pd.read_csv(BytesIO(blob))
-    d.columns = [str(c).replace("\\ufeff","").strip() for c in d.columns]
+    d.columns = [str(c).replace("\ufeff", "").strip() for c in d.columns]
     if not {"Time","Tanishq"}.issubset(d.columns):
         raise ValueError("CSV must contain columns named Time and Tanishq.")
-    d["Time"] = pd.to_datetime(d["Time"], errors="coerce", dayfirst=True)
+    d["Time"] = pd.to_datetime(d["Time"], errors="coerce", dayfirst=False)
     d["Tanishq"] = pd.to_numeric(d["Tanishq"], errors="coerce")
     d = d.dropna(subset=["Time","Tanishq"]).sort_values("Time")
     return d.set_index("Time").resample("MS").mean().dropna()["Tanishq"]
